@@ -82,7 +82,7 @@
     }
     .header-btn:hover { background: rgba(30, 137, 175, 0.15); border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
-    .search-container { margin: 30px 0; width: 100%; }
+    .search-container { margin: 30px 0 14px; width: 100%; }
     .search-input {
       width: 100%;
       padding: 18px 24px;
@@ -98,6 +98,78 @@
     }
     .search-input:focus { border-color: var(--accent); background: rgba(255,255,255,0.08); }
     .search-input::placeholder { color: var(--brand-grey); }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .filter-pill {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-pill:hover {
+      border-color: var(--accent);
+      background: rgba(30, 137, 175, 0.14);
+      color: #fff;
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(30, 137, 175, 0.35);
+    }
+    .filter-pill.new-pill.active {
+      background: #e11d48;
+      border-color: #e11d48;
+      box-shadow: 0 2px 10px rgba(225, 29, 72, 0.35);
+    }
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .empty-state button {
+      margin-top: 12px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: rgba(30, 137, 175, 0.18);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .empty-state button:hover { background: var(--accent); }
 
     .grid { display:grid; grid-template-columns: 1fr; gap: 20px; margin-top: 16px; }
     @media (min-width: 960px){ .grid-2col { grid-template-columns: 1fr 1fr; } }
@@ -184,7 +256,7 @@
     a.i2connect-toggle.open::after { transform: rotate(180deg); }
     a.i2connect-toggle.open { color: var(--accent); }
     
-.badge-new {
+    .badge-new {
       position: absolute;
       top: 12px;
       right: 12px;
@@ -219,7 +291,6 @@
         <a href="https://ptsolns.com" target="_blank" class="header-btn">Main Website</a>
         <a href="https://chatgpt.com/g/g-687fb44e940c81919f018966b36173ab-ptsolns-gpt" target="_blank" class="header-btn">PTSolns-GPT</a>
         <a href="https://ptsolns.com/pages/ptsolns-ide" target="_blank" class="header-btn">PTSolns IDE</a>
-      
       </div>
     </header>
 
@@ -227,16 +298,31 @@
       <input type="text" id="searchInput" class="search-input" placeholder="Search products, SKUs, libraries, or blog posts...">
     </div>
 
+    <div class="filter-bar">
+      <div class="filter-row" id="categoryFilters">
+        <span class="filter-label">Category:</span>
+        <button type="button" class="filter-pill active" data-filter="all">All</button>
+        <button type="button" class="filter-pill new-pill" data-filter="new">NEW</button>
+        <button type="button" class="filter-pill" data-filter="i2connect">I2Connect</button>
+        <button type="button" class="filter-pill" data-filter="dev-boards">Dev Boards</button>
+        <button type="button" class="filter-pill" data-filter="shields">Shields</button>
+        <button type="button" class="filter-pill" data-filter="breakout-boards">Breakout Boards</button>
+        <button type="button" class="filter-pill" data-filter="proto-boards">Proto Boards</button>
+        <button type="button" class="filter-pill" data-filter="educational">Educational</button>
+        <button type="button" class="filter-pill" data-filter="tools-accessories">Tools &amp; Accessories</button>
+      </div>
+    </div>
+
     <div class="grid">
       <section class="card">
         <div class="top">
           <h2>PTSolns Products</h2>
-          <span class="tag primary" id="itemCount">28 ITEMS</span>
+          <span class="tag primary" id="itemCount">37 ITEMS</span>
         </div>
         <div class="content">
           <div class="items-grid" id="productGrid">
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="breakout-boards">
               <div class="item-header">
                 <span class="sku">PTS-00021-211</span>
                 <span class="product-trigger">NTEA-LG Kit
@@ -265,7 +351,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="breakout-boards">
               <div class="item-header">
                 <span class="sku">PTS-00026-211</span>
                 <span class="product-trigger">NTEA-SM Kit
@@ -294,7 +380,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="breakout-boards">
               <div class="item-header">
                 <span class="sku">PTS-00028-211</span>
                 <span class="product-trigger">NTEA-MD Kit
@@ -323,7 +409,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="proto-boards">
               <div class="item-header">
                 <span class="sku">PTS-00075-201</span>
                 <span class="product-trigger">Proto-Full
@@ -354,7 +440,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="proto-boards">
               <div class="item-header">
                 <span class="sku">PTS-00079-201</span>
                 <span class="product-trigger">Proto-Half
@@ -385,7 +471,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="breakout-boards">
               <div class="item-header">
                 <span class="sku">PTS-00099-201</span>
                 <span class="product-trigger">ESP Master Key
@@ -414,7 +500,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="breakout-boards">
               <div class="item-header">
                 <span class="sku">PTS-00099-211</span>
                 <span class="product-trigger">ESP Master Key Kit
@@ -443,7 +529,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="tools-accessories">
               <div class="item-header">
                 <span class="sku">PTS-00134-001</span>
                 <span class="product-trigger">Screwdriver Set
@@ -471,7 +557,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="proto-boards">
               <div class="item-header">
                 <span class="sku">PTS-00135-201</span>
                 <span class="product-trigger">Proto-N2RF
@@ -500,7 +586,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="breakout-boards">
               <div class="item-header">
                 <span class="sku">PTS-00137-211</span>
                 <span class="product-trigger">LoRa Key Kit
@@ -529,7 +615,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="shields proto-boards">
               <div class="item-header">
                 <span class="sku">PTS-00153-211</span>
                 <span class="product-trigger">Proto-Shield Kit
@@ -560,7 +646,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="shields">
               <div class="item-header">
                 <span class="sku">PTS-00154-211</span>
                 <span class="product-trigger">NRF-Shield Kit
@@ -590,7 +676,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="breakout-boards">
               <div class="item-header">
                 <span class="sku">PTS-00155-211</span>
                 <span class="product-trigger">ESP BoB Kit
@@ -619,7 +705,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="shields">
               <div class="item-header">
                 <span class="sku">PTS-00156-211</span>
                 <span class="product-trigger">Interface Shield Kit
@@ -649,7 +735,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="breakout-boards">
               <div class="item-header">
                 <span class="sku">PTS-00157-201</span>
                 <span class="product-trigger">Pico Base
@@ -678,7 +764,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="breakout-boards proto-boards">
               <div class="item-header">
                 <span class="sku">PTS-00158-201</span>
                 <span class="product-trigger">Pico Base Proto
@@ -707,7 +793,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="dev-boards">
               <div class="item-header">
                 <span class="sku">PTS-00165-211</span>
                 <span class="product-trigger">ESP32 microWatt Kit
@@ -737,7 +823,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="breakout-boards">
               <div class="item-header">
                 <span class="sku">PTS-00166-211</span>
                 <span class="product-trigger">I2C Backpack Kit
@@ -766,7 +852,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="dev-boards">
               <div class="item-header">
                 <span class="sku">PTS-00194-201</span>
                 <span class="product-trigger">Uno R3+
@@ -796,7 +882,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="dev-boards">
               <div class="item-header">
                 <span class="sku">PTS-00196-201</span>
                 <span class="product-trigger">Nano Flip
@@ -827,7 +913,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="breakout-boards">
               <div class="item-header">
                 <span class="sku">PTS-00198-211</span>
                 <span class="product-trigger">Pico BoB Kit
@@ -856,7 +942,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="proto-boards">
               <div class="item-header">
                 <span class="sku">PTS-00199-211</span>
                 <span class="product-trigger">microWatt Proto Kit
@@ -878,13 +964,13 @@
                 </div></div>
                 <div class="link-row"><span class="group-label">Distributors:</span><div class="btn-wrap">
                   <a href="https://www.digikey.com/short/wnbvz9tf" target="_blank" class="action-btn">DigiKey</a>
-                  <a href=" https://a.co/d/0fjK5cFB" target="_blank" class="action-btn">Amazon.ca</a>
+                  <a href="https://a.co/d/0fjK5cFB" target="_blank" class="action-btn">Amazon.ca</a>
                   <a href="https://www.robotshop.com/products/ptsolns-microwatt-proto-kit" target="_blank" class="action-btn">RobotShop</a>
                 </div></div>
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="shields">
               <div class="item-header">
                 <span class="sku">PTS-00204-211</span>
                 <span class="product-trigger">RTC MicroSD Shield Kit
@@ -912,7 +998,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="dev-boards">
               <div class="item-header">
                 <span class="sku">PTS-00205-201</span>
                 <span class="product-trigger">Nano Flip 3V3
@@ -941,7 +1027,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="proto-boards">
               <div class="item-header">
                 <span class="sku">PTS-00206-201</span>
                 <span class="product-trigger">Proto-ESP
@@ -969,7 +1055,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="shields">
               <div class="item-header">
                 <span class="sku">PTS-00207-201</span>
                 <span class="product-trigger">LoRa SX1276 915MHz Shield
@@ -997,7 +1083,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="tools-accessories">
               <div class="item-header">
                 <span class="sku">PTS-00210-211</span>
                 <span class="product-trigger">USB-UART Bridge Kit
@@ -1025,7 +1111,7 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="dev-boards">
               <div class="item-header">
                 <span class="sku">PTS-00211-201</span>
                 <span class="product-trigger">Leonardo+
@@ -1052,12 +1138,12 @@
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="proto-boards">
               <div class="item-header">
                 <span class="sku">PTS-00214-201</span>
                 <span class="product-trigger">Proto-Wide
                   <div class="hover-popup">
-                    <img src="https://docs.ptsolns.com/Products/PTS-00214_Proto-Wide/Images/PTS-00214-201_Cover.JPG" alt="Proto_Wide">
+                    <img src="https://docs.ptsolns.com/Products/PTS-00214_Proto-Wide/Images/PTS-00214-201_Cover.JPG" alt="Proto-Wide">
                     <div class="popup-desc">General Purpose Through Hole WIDER Prototyping Board</div>
                   </div>
                 </span>
@@ -1073,21 +1159,18 @@
                   <a href="https://ptsolns.com/products/proto-wide" target="_blank" class="action-btn">PTSolns</a>
                 </div></div>
                 <div class="link-row"><span class="group-label">Distributors:</span><div class="btn-wrap">
-                
                   <a href="https://www.digikey.com/short/z85p07wc" target="_blank" class="action-btn">DigiKey</a>
-                
                   <a href="https://a.co/d/00HmtYPI" target="_blank" class="action-btn">Amazon.ca</a>
-                  
                 </div></div>
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="educational dev-boards">
               <div class="item-header">
                 <span class="sku">PTS-00197-211</span>
                 <span class="product-trigger">DIY UNO Kit
                   <div class="hover-popup">
-                    <img src="https://docs.ptsolns.com/Products/PTS-00197_DIY_UNO_Kit/Images/PTS-00197-211_Cover.JPG" alt="Proto_Wide">
+                    <img src="https://docs.ptsolns.com/Products/PTS-00197_DIY_UNO_Kit/Images/PTS-00197-211_Cover.JPG" alt="DIY UNO Kit">
                     <div class="popup-desc">DIY Uno ATmega328P Microcontroller Development Kit</div>
                   </div>
                 </span>
@@ -1098,33 +1181,25 @@
                   <a href="https://docs.ptsolns.com/Products/PTS-00197_DIY_UNO_Kit/Datasheets/Datasheet_PTS-00197_DIY_UNO_Kit.pdf" target="_blank" class="action-btn">Datasheet</a>
                   <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00197_DIY_UNO_Kit/Images" target="_blank" class="action-btn">Images</a>
                   <a href="https://www.youtube.com/watch?v=wEgdAyYOzsE&feature=youtu.be" target="_blank" class="action-btn">Instructional Video</a>
-                  <!-- 
-
-                  <a href="https://docs.ptsolns.com/Products/PTS-00214_Proto-Wide/3D_Models/Proto_Wide_V2_0.step" target="_blank" class="action-btn">3D Model</a>
-                  -->
                 </div></div>
-                
                 <div class="link-row"><span class="group-label">Product Page:</span><div class="btn-wrap">
                   <a href="https://ptsolns.com/products/diy-uno-kit" target="_blank" class="action-btn">PTSolns</a>
                 </div></div>
                 <div class="link-row"><span class="group-label">Distributors:</span><div class="btn-wrap">
-                
                   <a href="https://www.digikey.com/short/w9q7fp5b" target="_blank" class="action-btn">DigiKey</a>
-                  
                   <a href="https://a.co/d/08r5Nkb1" target="_blank" class="action-btn">Amazon.ca</a>
-                  
                 </div></div>
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="i2connect" data-lib-url="https://github.com/PTSolns/I2Connect_AHT20">
               <span class="badge-new">NEW</span>
               <div class="item-header">
                 <span class="sku">PTS-00219-201</span>
                 <span class="product-trigger">I2Connect: AHT20
                   <div class="hover-popup">
                     <img src="https://docs.ptsolns.com/Products/PTS-00219_I2Connect_AHT20/Images/PTS-00219-201_Cover.JPG" alt="I2Connect: AHT20">
-                    <div class="popup-desc">I2C Humidity and Temp. Sensor </div>
+                    <div class="popup-desc">I2C Humidity and Temp. Sensor</div>
                   </div>
                 </span>
               </div>
@@ -1134,22 +1209,18 @@
                   <a href="https://docs.ptsolns.com/Products/PTS-00219_I2Connect_AHT20/Datasheets/Datasheet_PTS-00219_I2Connect_AHT20.pdf" target="_blank" class="action-btn">Datasheet</a>
                   <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00219_I2Connect_AHT20/Images" target="_blank" class="action-btn">Images</a>
                   <a href="https://docs.ptsolns.com/Products/PTS-00219_I2Connect_AHT20/3D_Models/I2Connect_AHT20.step" target="_blank" class="action-btn">3D Model</a>
-                  
                 </div></div>
                 <div class="link-row"><span class="group-label">Product Page:</span><div class="btn-wrap">
                   <a href="https://ptsolns.com/products/i2connect-aht20" target="_blank" class="action-btn">PTSolns</a>
                 </div></div>
                 <div class="link-row"><span class="group-label">Distributors:</span><div class="btn-wrap">
-                
                   <a href="https://www.digikey.com/short/87nhc4p0" target="_blank" class="action-btn">DigiKey</a>
-                 
                   <a href="https://a.co/d/04nu3hxp" target="_blank" class="action-btn">Amazon.ca</a>
-                 
                 </div></div>
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="i2connect" data-lib-url="https://github.com/PTSolns/I2Connect_VEML7700">
               <span class="badge-new">NEW</span>
               <div class="item-header">
                 <span class="sku">PTS-00220-201</span>
@@ -1166,22 +1237,18 @@
                   <a href="https://docs.ptsolns.com/Products/PTS-00220_I2Connect_VEML7700/Datasheets/Datasheet_PTS-00220_I2Connect_VEML7700.pdf" target="_blank" class="action-btn">Datasheet</a>
                   <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00220_I2Connect_VEML7700/Images" target="_blank" class="action-btn">Images</a>
                   <a href="https://docs.ptsolns.com/Products/PTS-00220_I2Connect_VEML7700/3D_Models/I2Connect_VEML7700.step" target="_blank" class="action-btn">3D Model</a>
-                  
                 </div></div>
                 <div class="link-row"><span class="group-label">Product Page:</span><div class="btn-wrap">
                   <a href="https://ptsolns.com/products/i2connect-veml7700" target="_blank" class="action-btn">PTSolns</a>
                 </div></div>
                 <div class="link-row"><span class="group-label">Distributors:</span><div class="btn-wrap">
-                
                   <a href="https://www.digikey.com/short/j4h5v8mm" target="_blank" class="action-btn">DigiKey</a>
-                  
                   <a href="https://a.co/d/08Jik9SB" target="_blank" class="action-btn">Amazon.ca</a>
-                
                 </div></div>
               </div>
             </div>
 
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="i2connect" data-lib-url="https://github.com/PTSolns/I2Connect_EEPROM">
               <span class="badge-new">NEW</span>
               <div class="item-header">
                 <span class="sku">PTS-00221-201</span>
@@ -1198,141 +1265,136 @@
                   <a href="https://docs.ptsolns.com/Products/PTS-00221_I2Connect_EEPROM/Datasheets/Datasheet_PTS-00221-201_I2Connect_EEPROM.pdf" target="_blank" class="action-btn">Datasheet</a>
                   <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00221_I2Connect_EEPROM/Images" target="_blank" class="action-btn">Images</a>
                   <a href="https://docs.ptsolns.com/Products/PTS-00221_I2Connect_EEPROM/3D_Models/I2Connect_EEPROM.step" target="_blank" class="action-btn">3D Model</a>
-                  
                 </div></div>
                 <div class="link-row"><span class="group-label">Product Page:</span><div class="btn-wrap">
                   <a href="https://ptsolns.com/products/i2connect-eeprom" target="_blank" class="action-btn">PTSolns</a>
                 </div></div>
                 <div class="link-row"><span class="group-label">Distributors:</span><div class="btn-wrap">
-                
                   <a href="https://www.digikey.com/short/hn3jf3rn" target="_blank" class="action-btn">DigiKey</a>
-                 
                   <a href="https://a.co/d/0eH3ENN9" target="_blank" class="action-btn">Amazon.ca</a>
-                  
                 </div></div>
               </div>
             </div>
 
             <!-- New Product: I2Connect_KXTJ3-1057 -->
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="i2connect" data-lib-url="https://github.com/PTSolns/I2Connect_KXTJ3-1057">
               <span class="badge-new">NEW</span>
               <div class="item-header">
                 <span class="sku">PTS-00225-201</span>
                 <span class="product-trigger">I2Connect: KXTJ3-1057
                   <div class="hover-popup">
-                    <img src="http://docs.ptsolns.com/Products/PTS-00225_I2Connect_KXTJ3-1057/Images/PTS-00225-201_Cover.JPG" alt="I2Connect KXTJ3-1057">
+                    <img src="https://docs.ptsolns.com/Products/PTS-00225_I2Connect_KXTJ3-1057/Images/PTS-00225-201_Cover.JPG" alt="I2Connect: KXTJ3-1057">
                     <div class="popup-desc">3-Axis accelerometer</div>
                   </div>
                 </span>
               </div>
               <div class="link-group-container">
                 <div class="link-row"><span class="group-label">Docs:</span><div class="btn-wrap">
-                  <a href="https://github.com/PTSolns/docs/tree/58c65e3de1f2869be5a8012c3b66c00932d9db5c/Products/PTS-00225_I2Connect_KXTJ3-1057" target="_blank" class="action-btn">GitHub</a>
-                  <a href="http://docs.ptsolns.com/Products/PTS-00225_I2Connect_KXTJ3-1057/Datasheet/Datasheet_PTS-00225_I2Connect_KXTJ3_1057.pdf" target="_blank" class="action-btn">Datasheet</a>
-                  <a href="https://github.com/PTSolns/docs/tree/58c65e3de1f2869be5a8012c3b66c00932d9db5c/Products/PTS-00225_I2Connect_KXTJ3-1057/Images" target="_blank" class="action-btn">Images</a>
-                  <!-- <a href="REPLACE_3D_MODEL_LINK" target="_blank" class="action-btn">3D Model</a> -->
+                  <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00225_I2Connect_KXTJ3-1057" target="_blank" class="action-btn">GitHub</a>
+                  <a href="https://docs.ptsolns.com/Products/PTS-00225_I2Connect_KXTJ3-1057/Datasheet/Datasheet_PTS-00225_I2Connect_KXTJ3_1057.pdf" target="_blank" class="action-btn">Datasheet</a>
+                  <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00225_I2Connect_KXTJ3-1057/Images" target="_blank" class="action-btn">Images</a>
                 </div></div>
                 <div class="link-row"><span class="group-label">Product Page:</span><div class="btn-wrap">
                   <a href="https://ptsolns.com/products/i2connect-kxtj3-1057" target="_blank" class="action-btn">PTSolns</a>
                 </div></div>
                 <div class="link-row"><span class="group-label">Distributors:</span><div class="btn-wrap">
                   <a href="https://www.digikey.ca/short/9vhpz0rn" target="_blank" class="action-btn">DigiKey</a>
-                  <!-- <a href="REPLACE_ROBOTSHOP_LINK" target="_blank" class="action-btn">RobotShop</a> -->
                   <a href="https://a.co/d/09Z8sAhR" target="_blank" class="action-btn">Amazon.ca</a>
                 </div></div>
               </div>
             </div>
 
             <!-- New Product: Mega_2560_R3_Plus -->
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="dev-boards">
               <span class="badge-new">NEW</span>
               <div class="item-header">
                 <span class="sku">PTS-00215-201</span>
                 <span class="product-trigger">Mega 2560 R3 Plus
                   <div class="hover-popup">
-                    <img src="http://docs.ptsolns.com/Products/PTS-00215_Mega_2560_R3_Plus/Images/PTS-00215-201_Cover.JPG" alt="Mega 2560 R3 Plus">
+                    <img src="https://docs.ptsolns.com/Products/PTS-00215_Mega_2560_R3_Plus/Images/PTS-00215-201_Cover.JPG" alt="Mega 2560 R3 Plus">
                     <div class="popup-desc">Mega 2560 R3 Plus Microcontroller Development Board</div>
                   </div>
                 </span>
               </div>
               <div class="link-group-container">
                 <div class="link-row"><span class="group-label">Docs:</span><div class="btn-wrap">
-                  <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00215_Mega_2560_R3_Plus" target="_blank" target="_blank" class="action-btn">GitHub</a>
+                  <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00215_Mega_2560_R3_Plus" target="_blank" class="action-btn">GitHub</a>
                   <a href="https://docs.ptsolns.com/Products/PTS-00215_Mega_2560_R3_Plus/Datasheets/Datasheet_PTS-00215_Mega 2560_R3_plus.pdf" target="_blank" class="action-btn">Datasheet</a>
                   <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00215_Mega_2560_R3_Plus/Images" target="_blank" class="action-btn">Images</a>
-                  <!-- <a href="REPLACE_3D_MODEL_LINK" target="_blank" class="action-btn">3D Model</a> -->
                 </div></div>
+                <!--
                 <div class="link-row"><span class="group-label">Product Page:</span><div class="btn-wrap">
-                  <!-- <a href="REPLACE_PTSOLNS_LINK" target="_blank" class="action-btn">PTSolns</a> -->
+                  <a href="REPLACE_PTSOLNS_LINK" target="_blank" class="action-btn">PTSolns</a>
                 </div></div>
+                -->
                 <div class="link-row"><span class="group-label">Distributors:</span><div class="btn-wrap">
-                  <a href="https://www.digikey.ca/en/products/detail/ptsolns/PTS-00215-201/30488381" class="action-btn">DigiKey</a>
-                  <!-- <a href="REPLACE_ROBOTSHOP_LINK" target="_blank" class="action-btn">RobotShop</a> -->
-                  <a href="https://www.amazon.ca/dp/B0HG41M97P" target="_blank" class="action-btn">Amazon.ca</a> 
+                  <a href="https://www.digikey.ca/en/products/detail/ptsolns/PTS-00215-201/30488381" target="_blank" class="action-btn">DigiKey</a>
+                  <a href="https://www.amazon.ca/dp/B0HG41M97P" target="_blank" class="action-btn">Amazon.ca</a>
                 </div></div>
               </div>
             </div>
 
             <!-- New Product: I2Connect_Buttons -->
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="i2connect" data-lib-url="https://github.com/PTSolns/I2Connect_Buttons">
               <span class="badge-new">NEW</span>
               <div class="item-header">
                 <span class="sku">PTS-00222-201</span>
                 <span class="product-trigger">I2Connect: Buttons
                   <div class="hover-popup">
-                    <img src="http://docs.ptsolns.com/Products/PTS-00222_I2Connect_Buttons/Images/PTS-00222-201_Cover.JPG" alt="I2Connect Buttons">
+                    <img src="https://docs.ptsolns.com/Products/PTS-00222_I2Connect_Buttons/Images/PTS-00222-201_Cover.JPG" alt="I2Connect: Buttons">
                     <div class="popup-desc">16-button matrix</div>
                   </div>
                 </span>
               </div>
               <div class="link-group-container">
                 <div class="link-row"><span class="group-label">Docs:</span><div class="btn-wrap">
-                  <a href="https://github.com/PTSolns/docs/tree/58c65e3de1f2869be5a8012c3b66c00932d9db5c/Products/PTS-00222_I2Connect_Buttons" target="_blank" class="action-btn">GitHub</a>
+                  <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00222_I2Connect_Buttons" target="_blank" class="action-btn">GitHub</a>
                   <a href="https://docs.ptsolns.com/Products/PTS-00222_I2Connect_Buttons/Datasheet/Datasheet_PTS-00222-201_I2Connect_Buttons.pdf" target="_blank" class="action-btn">Datasheet</a>
-                  <a href="https://github.com/PTSolns/docs/tree/58c65e3de1f2869be5a8012c3b66c00932d9db5c/Products/PTS-00222_I2Connect_Buttons/Images" class="action-btn">Images</a>
-                  <!-- <a href="REPLACE_3D_MODEL_LINK" target="_blank" class="action-btn">3D Model</a> -->
+                  <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00222_I2Connect_Buttons/Images" target="_blank" class="action-btn">Images</a>
                 </div></div>
                 <div class="link-row"><span class="group-label">Product Page:</span><div class="btn-wrap">
-                   <a href="https://ptsolns.com/products/i2connect-buttons" target="_blank" class="action-btn">PTSolns</a>
+                  <a href="https://ptsolns.com/products/i2connect-buttons" target="_blank" class="action-btn">PTSolns</a>
                 </div></div>
                 <div class="link-row"><span class="group-label">Distributors:</span><div class="btn-wrap">
-                  <a href="https://www.digikey.ca/short/8pzncmzz" class="action-btn">DigiKey</a>
-                  <!-- <a href="REPLACE_ROBOTSHOP_LINK" target="_blank" class="action-btn">RobotShop</a> -->
-                  <a href="https://a.co/d/0a4lnazt" class="action-btn">Amazon.ca</a>
+                  <a href="https://www.digikey.ca/short/8pzncmzz" target="_blank" class="action-btn">DigiKey</a>
+                  <a href="https://a.co/d/0a4lnazt" target="_blank" class="action-btn">Amazon.ca</a>
                 </div></div>
               </div>
             </div>
 
             <!-- New Product: I2Connect_ICP-20100 -->
-            <div class="item searchable-item">
+            <div class="item searchable-item" data-categories="i2connect" data-lib-url="https://github.com/PTSolns/I2Connect_ICP-20100">
               <span class="badge-new">NEW</span>
               <div class="item-header">
                 <span class="sku">PTS-00224-201</span>
                 <span class="product-trigger">I2Connect: ICP-20100
                   <div class="hover-popup">
-                    <img src="https://docs.ptsolns.com/Products/PTS-00224_I2Connect_ICP-20100/Images/PTS-00224-201_Cover.JPG" alt="I2Connect ICP-20100">
+                    <img src="https://docs.ptsolns.com/Products/PTS-00224_I2Connect_ICP-20100/Images/PTS-00224-201_Cover.JPG" alt="I2Connect: ICP-20100">
                     <div class="popup-desc">Barometric pressure and Temperature sensor</div>
                   </div>
                 </span>
               </div>
               <div class="link-group-container">
                 <div class="link-row"><span class="group-label">Docs:</span><div class="btn-wrap">
-                  <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00224_I2Connect_ICP-20100" class="action-btn">GitHub</a>
-                  <a href="https://docs.ptsolns.com/Products/PTS-00224_I2Connect_ICP-20100/Datasheet/Datasheet_PTS-00224_I2Connect_ICP_20100.pdf" class="action-btn">Datasheet</a>
-                  <a href="https://github.com/PTSolns/docs/tree/58c65e3de1f2869be5a8012c3b66c00932d9db5c/Products/PTS-00224_I2Connect_ICP-20100/Images" target="_blank" class="action-btn">Images</a>
-                  <!-- <a href="REPLACE_3D_MODEL_LINK" target="_blank" class="action-btn">3D Model</a> -->
+                  <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00224_I2Connect_ICP-20100" target="_blank" class="action-btn">GitHub</a>
+                  <a href="https://docs.ptsolns.com/Products/PTS-00224_I2Connect_ICP-20100/Datasheet/Datasheet_PTS-00224_I2Connect_ICP_20100.pdf" target="_blank" class="action-btn">Datasheet</a>
+                  <a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00224_I2Connect_ICP-20100/Images" target="_blank" class="action-btn">Images</a>
                 </div></div>
                 <div class="link-row"><span class="group-label">Product Page:</span><div class="btn-wrap">
-                   <a href="https://ptsolns.com/products/i2connect-icp-20100" target="_blank" class="action-btn">PTSolns</a>
+                  <a href="https://ptsolns.com/products/i2connect-icp-20100" target="_blank" class="action-btn">PTSolns</a>
                 </div></div>
                 <div class="link-row"><span class="group-label">Distributors:</span><div class="btn-wrap">
-                 <a href="https://www.digikey.ca/short/f5wfvm77" class="action-btn">DigiKey</a>
-                  <!-- <a href="REPLACE_ROBOTSHOP_LINK" target="_blank" class="action-btn">RobotShop</a> -->
-                  <a href="https://a.co/d/05fKJj12" class="action-btn">Amazon.ca</a>
+                  <a href="https://www.digikey.ca/short/f5wfvm77" target="_blank" class="action-btn">DigiKey</a>
+                  <a href="https://a.co/d/05fKJj12" target="_blank" class="action-btn">Amazon.ca</a>
                 </div></div>
               </div>
             </div>
             
+          </div>
+          <div class="empty-state" id="emptyState">
+            No products match your current search or filter selection.
+            <br>
+            <button type="button" id="resetFiltersBtn">Reset Filters</button>
           </div>
         </div>
       </section>
@@ -1349,10 +1411,8 @@
               
               <li class="searchable-item i2connect-parent">
                 <a href="#" class="i2connect-toggle" onclick="toggleI2Connect(event)">I2Connect</a>
-                <ul class="custom-links i2connect-sub" style="display:none; padding-left: 18px; margin-top: 6px; border-left: 2px solid rgba(30,137,175,0.35);">
-                  <li class="searchable-item"><a href="https://github.com/PTSolns/I2Connect_AHT20" target="_blank">I2Connect_AHT20</a></li>
-                  <li class="searchable-item"><a href="https://github.com/PTSolns/docs/tree/main/Products/PTS-00220_I2Connect_VEML7700" target="_blank">I2Connect_VEML7700</a></li>
-                  <li class="searchable-item"><a href="https://github.com/PTSolns/I2Connect_EEPROM" target="_blank">I2Connect_EEPROM</a></li>
+                <ul class="custom-links i2connect-sub" id="i2connectLibList" style="display:none; padding-left: 18px; margin-top: 6px; border-left: 2px solid rgba(30,137,175,0.35);">
+                  <!-- Auto-populated from I2Connect product cards -->
                 </ul>
               </li>
               <li class="searchable-item"><a href="https://github.com/PTSolns/PTSolns_I2CBackpack" target="_blank">PTSolns_I2CBackpack</a></li>
@@ -1404,11 +1464,11 @@
                 <li class="searchable-item"><a href="https://ptsolns.com/blogs/tinker-thoughts/ttb29-real-life-range-test-lora-shield" target="_blank">TTB #29: Pushing the Limits: A 6km LoRa Range Test with the PTSolns SX1276 Shield</a></li>
                 <li class="searchable-item"><a href="https://ptsolns.com/blogs/tinker-thoughts/ttb30-this-is-why-we-do-qc" target="_blank">TTB #30: This is Why We Do QC</a></li>
                 <li class="searchable-item"><a href="https://ptsolns.com/blogs/tinker-thoughts/ttb31-how-to-select-the-right-microcontroller" target="_blank">TTB #31 How to Select the Right Microcontroller</a></li>
-                <li class="searchable-item"><a href="https://ptsolns.com/blogs/tinker-thoughts/ttb32-we-launched-a-reddit-sub-r-ptsolns">TTB #32 We Launched a Reddit Sub r/PTSolns</a></li>
+                <li class="searchable-item"><a href="https://ptsolns.com/blogs/tinker-thoughts/ttb32-we-launched-a-reddit-sub-r-ptsolns" target="_blank">TTB #32 We Launched a Reddit Sub r/PTSolns</a></li>
                 <li class="searchable-item"><a href="https://ptsolns.com/blogs/tinker-thoughts/ttb33-introducing-the-i2connect-family-of-i2c-modules" target="_blank">TTB #33 Introducing the I2Connect Family of I2C Modules</a></li>
                 <li class="searchable-item"><a href="https://ptsolns.com/blogs/tinker-thoughts/ttb34-arduino-nano-3-3v-pin-current-limit-how-many-ma-can-it-supply" target="_blank">TTB #34 Arduino Nano 3.3V Pin Current Limit: How Many mA Can It Supply?</a></li>
-                <li class="searchable-item"><a href="https://ptsolns.com/blogs/tinker-thoughts/ttb36-how-to-set-up-a-sx1276-lora-node">TTB #36: How to Set Up a SX1276 LoRa Node</a></li>
-                <li class="searchable-item"><a href="https://ptsolns.com/blogs/tinker-thoughts/how-to-log-temperature-data-without-an-sd-card-using-i2c-eeprom">TTB #37: How to Log Temperature Data Without SD Card Using I2C EEPROM</a></li>
+                <li class="searchable-item"><a href="https://ptsolns.com/blogs/tinker-thoughts/ttb36-how-to-set-up-a-sx1276-lora-node" target="_blank">TTB #36: How to Set Up a SX1276 LoRa Node</a></li>
+                <li class="searchable-item"><a href="https://ptsolns.com/blogs/tinker-thoughts/how-to-log-temperature-data-without-an-sd-card-using-i2c-eeprom" target="_blank">TTB #37: How to Log Temperature Data Without SD Card Using I2C EEPROM</a></li>
               </ul>
             </details>
           </div>
@@ -1437,7 +1497,6 @@
               <li><a href="https://www.linkedin.com/company/ptsolns" target="_blank"><i class="fab fa-linkedin"></i>LinkedIn</a></li>
               <li><a href="https://www.instagram.com/ptsolns" target="_blank"><i class="fab fa-instagram"></i>Instagram</a></li>
               <li><a href="https://www.facebook.com/PTSolns" target="_blank"><i class="fab fa-facebook"></i>Facebook</a></li>
-              
             </ul>
           </div>
         </section>
@@ -1482,64 +1541,159 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      
-      
       const productGrid = document.getElementById('productGrid');
       const products = Array.from(productGrid.querySelectorAll('.item'));
 
-      
+      // 1. Sort products alphanumerically by SKU (keeps new SKUs at the bottom)
       products.sort((a, b) => {
         const skuA = a.querySelector('.sku').textContent.trim();
         const skuB = b.querySelector('.sku').textContent.trim();
-        return skuA.localeCompare(skuB); // Compares alphanumerically
+        return skuA.localeCompare(skuB);
       });
-
-      
       products.forEach(product => productGrid.appendChild(product));
-      
 
-      
-      
-      const searchInput = document.getElementById('searchInput');
-      const searchableItems = document.querySelectorAll('.searchable-item');
-      const itemCountDisplay = document.getElementById('itemCount');
+      // 2. Auto-populate the I2Connect Custom Product Libraries dropdown
+      // Always links to the GitHub library repo (never the docs repo)
+      const i2connectLibList = document.getElementById('i2connectLibList');
+      if (i2connectLibList) {
+        i2connectLibList.innerHTML = '';
+        products.forEach(product => {
+          const cats = (product.dataset.categories || '').toLowerCase().split(/\s+/);
+          if (!cats.includes('i2connect')) return;
 
-      let initialCount = 0;
-      searchableItems.forEach(item => {
-        if (item.classList.contains('item')) initialCount++;
-      });
-      if (itemCountDisplay) {
-        itemCountDisplay.textContent = initialCount + ' ITEM' + (initialCount !== 1 ? 'S' : '');
+          const trigger = product.querySelector('.product-trigger');
+          const rawName = trigger && trigger.firstChild ? trigger.firstChild.textContent.trim() : '';
+          const cleanName = rawName.replace(/^I2Connect\s*:\s*/i, '').trim();
+          const label = 'I2Connect_' + cleanName.replace(/\s+/g, '_');
+
+          // Use explicit data-lib-url if set; otherwise build https://github.com/PTSolns/I2Connect_<Name>
+          const url = (product.dataset.libUrl || '').trim() || ('https://github.com/PTSolns/' + label);
+
+          const li = document.createElement('li');
+          li.className = 'searchable-item';
+          const a = document.createElement('a');
+          a.href = url;
+          a.target = '_blank';
+          a.textContent = label;
+          li.appendChild(a);
+          i2connectLibList.appendChild(li);
+        });
       }
 
-      searchInput.addEventListener('input', function(e) {
-        const term = e.target.value.toLowerCase();
+      // 3. Search + Category Filters
+      const searchInput = document.getElementById('searchInput');
+      const itemCountDisplay = document.getElementById('itemCount');
+      const emptyState = document.getElementById('emptyState');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+      const categoryButtons = document.querySelectorAll('#categoryFilters .filter-pill');
+      const otherSearchableItems = Array.from(document.querySelectorAll('.searchable-item')).filter(
+        el => !el.classList.contains('item')
+      );
+
+      let activeCategory = 'all';
+
+      function getProductParts(item) {
+        const sku = (item.querySelector('.sku')?.textContent || '').trim().toLowerCase();
+        const trigger = item.querySelector('.product-trigger');
+        const title = (trigger && trigger.firstChild ? trigger.firstChild.textContent : '').trim().toLowerCase();
+        const desc = (item.querySelector('.popup-desc')?.textContent || '').trim().toLowerCase();
+        return { sku, title, desc };
+      }
+
+      function applyFilters() {
+        const term = searchInput.value.trim().toLowerCase();
         let visibleProducts = 0;
 
-        searchableItems.forEach(item => {
-          const text = item.textContent.toLowerCase();
-          
+        const directMatches = [];
+        const relatedMatches = [];
+        const hiddenItems = [];
+
+        products.forEach(item => {
+          const { sku, title, desc } = getProductParts(item);
+
+          let categoryMatch = true;
+          if (activeCategory === 'new') {
+            categoryMatch = !!item.querySelector('.badge-new');
+          } else if (activeCategory !== 'all') {
+            const cats = (item.dataset.categories || '').toLowerCase().split(/\s+/);
+            categoryMatch = cats.includes(activeCategory);
+          }
+
+          if (!categoryMatch) {
+            item.style.display = 'none';
+            hiddenItems.push(item);
+            return;
+          }
+
           if (term === '') {
             item.style.display = '';
-            if (item.classList.contains('item')) visibleProducts++;
+            directMatches.push(item);
+            visibleProducts++;
+          } else if (title.includes(term) || sku.includes(term)) {
+            item.style.display = '';
+            directMatches.push(item);
+            visibleProducts++;
+          } else if (desc.includes(term)) {
+            item.style.display = '';
+            relatedMatches.push(item);
+            visibleProducts++;
+          } else {
+            item.style.display = 'none';
+            hiddenItems.push(item);
+          }
+        });
+
+        // Reorder DOM: Title/SKU matches first, then related description matches, then hidden
+        // When search is cleared, directMatches is already in original SKU order
+        [...directMatches, ...relatedMatches, ...hiddenItems].forEach(item => {
+          productGrid.appendChild(item);
+        });
+
+        otherSearchableItems.forEach(item => {
+          const text = item.textContent.toLowerCase();
+          if (term === '') {
+            item.style.display = '';
             const parentDetails = item.closest('details');
             if (parentDetails) parentDetails.removeAttribute('open');
           } else if (text.includes(term)) {
             item.style.display = '';
-            if (item.classList.contains('item')) visibleProducts++;
             const parentDetails = item.closest('details');
             if (parentDetails) parentDetails.setAttribute('open', '');
           } else {
             item.style.display = 'none';
           }
         });
-        
-        if(itemCountDisplay) {
-            itemCountDisplay.textContent = visibleProducts + ' ITEM' + (visibleProducts !== 1 ? 'S' : '');
+
+        if (itemCountDisplay) {
+          itemCountDisplay.textContent = visibleProducts + ' ITEM' + (visibleProducts !== 1 ? 'S' : '');
         }
+        if (emptyState) {
+          emptyState.style.display = visibleProducts === 0 ? 'block' : 'none';
+        }
+      }
+
+      categoryButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          categoryButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCategory = btn.dataset.filter;
+          applyFilters();
+        });
       });
 
-      
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', function() {
+          searchInput.value = '';
+          activeCategory = 'all';
+          categoryButtons.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+          applyFilters();
+        });
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      applyFilters();
+
+      // 4. GA4 click tracking (unchanged logic)
       document.querySelectorAll('a, button').forEach(function(el) {
         el.addEventListener('click', function() {
           const href = el.getAttribute('href') || '';
